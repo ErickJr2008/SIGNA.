@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SIGNA - Autenticación Segura">
+    <meta name="theme-color" content="#667eea">
+    <title>SIGNA - Autenticación</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Contenedor Principal -->
+    <div class="auth-container">
+        <!-- Panel Izquierdo - Branding -->
+        <div class="auth-panel auth-panel-left">
+            <div class="auth-branding">
+                <svg class="auth-logo" viewBox="0 0 40 40" width="60" height="60">
+                    <path d="M20 2C10.06 2 2 10.06 2 20s8.06 18 18 18 18-8.06 18-18S29.94 2 20 2m0 3c8.27 0 15 6.73 15 15s-6.73 15-15 15S5 28.27 5 20 11.73 5 20 5m3.5 6c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5m-7 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5m3.5 11c2.49 0 4.71 1.28 6 3.2.73-.43 1.56-.7 2.45-.7 2.76 0 5 2.24 5 5 0 2.51-1.86 4.59-4.3 4.95A8.003 8.003 0 0120 27c-2.24 0-4.25-.93-5.7-2.45C12.86 24.59 11 22.51 11 20c0-2.76 2.24-5 5-5 .89 0 1.72.27 2.45.7 1.29-1.92 3.51-3.2 6-3.2z" fill="currentColor"/>
+                </svg>
+                <h1>SIGNA</h1>
+                <p>Sistema Integral de Gestión, Navegación y Asistencia</p>
+                <div class="auth-features">
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>Autenticación Segura</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📧</span>
+                        <span>Verificación por Email</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Acceso Instantáneo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Derecho - Formularios -->
+        <div class="auth-panel auth-panel-right">
+            <!-- Formulario de Inicio de Sesión -->
+            <div class="auth-form-container active" id="loginForm">
+                <div class="auth-form-header">
+                    <h2>Bienvenido de Vuelta</h2>
+                    <p>Inicia sesión para acceder a SIGNA</p>
+                </div>
+
+                <form id="loginFormElement" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Correo Electrónico</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="loginEmail" placeholder="tu@email.com" required>
+                            <span class="input-icon">📧</span>
+                        </div>
+                        <small class="error-message" id="loginEmailError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="loginPassword" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('loginPassword')">👁️</button>
+                        </div>
+                        <small class="error-message" id="loginPasswordError"></small>
+                    </div>
+
+                    <button type="submit" class="btn-auth btn-auth-primary">Iniciar Sesión</button>
+                </form>
+
+                <div class="auth-divider">O</div>
+
+                <div class="auth-links">
+                    <button type="button" class="link-button" onclick="switchForm('forgotForm')">¿Olvidaste tu contraseña?</button>
+                    <p>¿No tienes cuenta? <button type="button" class="link-button" onclick="switchForm('registerForm')">Regístrate aquí</button></p>
+                </div>
+
+                <div class="auth-message" id="loginMessage"></div>
+            </div>
+
+            <!-- Formulario de Registro -->
+            <div class="auth-form-container" id="registerForm">
+                <div class="auth-form-header">
+                    <h2>Crear Cuenta</h2>
+                    <p>Únete a SIGNA y comienza tu experiencia</p>
+                </div>
+
+                <form id="registerFormElement" class="auth-form">
+                    <div class="form-group">
+                        <label for="registerName">Nombre Completo</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="registerName" placeholder="Tu nombre" required>
+                            <span class="input-icon">👤</span>
+                        </div>
+                        <small class="error-message" id="registerNameError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail">Correo Electrónico</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="registerEmail" placeholder="tu@email.com" required>
+                            <span class="input-icon">📧</span>
+                        </div>
+                        <small class="error-message" id="registerEmailError"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="registerPassword" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('registerPassword')">👁️</button>
+                        </div>
+                        <small class="error-message" id="registerPasswordError"></small>
+                        <small class="password-requirements">
+                            Mínimo 8 caracteres, incluir mayúscula, minúscula y número
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirmar Contraseña</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="registerConfirmPassword" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" onclick="togglePasswordVisibility('registerConfirmPassword')">👁️</button>
+                        </div>
+                        <small class="error-message" id="registerConfirmPasswordError"></small>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="registerTerms" required>
+                        <label for="registerTerms">Acepto los términos y condiciones</label>
+                        <small class="error-message" id="registerTermsError"></small>
+                    </div>
+
+                    <button type="submit" class="btn-auth btn-auth-primary">Crear Cuenta</button>
+                </form>
+
+                <div class="auth-divider">O</div>
+
+                <div class="auth-links">
+                    <p>¿Ya tienes cuenta? <button type="button" class="link-button" onclick="switchForm('loginForm')">Inicia sesión</button></p>
+                </div>
+
+                <div class="auth-message" id="registerMessage"></div>
+            </div>
+
+            <!-- Formulario de Recuperación de Contraseña -->
+            <div class="auth-form-container" id="forgotForm">
+                <div class="auth-form-header">
+                    <h2>Recuperar Contraseña</h2>
+                    <p>Ingresa tu email para recibir instrucciones</p>
+                </div>
+
+                <form id="forgotFormElement" class="auth-form">
+                    <div class="form-group">
+                        <label for="forgotEmail">Correo Electrónico</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="forgotEmail" placeholder="tu@email.com" required>
+                            <span class="input-icon">📧</span>
+                        </div>
+                        <small class="error-message" id="forgotEmailError"></small>
+                    </div>
+
+                    <button type="submit" class="btn-auth btn-auth-primary">Enviar Instrucciones</button>
+                </form>
+
+                <div class="auth-divider">O</div>
+
+                <div class="auth-links">
+                    <p><button type="button" class="link-button" onclick="switchForm('loginForm')">Volver al inicio de sesión</button></p>
+                    <p>¿No tienes cuenta? <button type="button" class="link-button" onclick="switchForm('registerForm')">Regístrate aquí</button></p>
+                </div>
+
+                <div class="auth-message" id="forgotMessage"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Carga -->
+    <div class="loading-modal" id="loadingModal">
+        <div class="spinner"></div>
+        <p id="loadingText">Procesando...</p>
+    </div>
+
+    <!-- Modal de Éxito -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <svg class="success-icon" viewBox="0 0 24 24" width="64" height="64">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" fill="currentColor"/>
+            </svg>
+            <h3 id="successTitle">¡Éxito!</h3>
+            <p id="successMessage">Tu cuenta ha sido creada exitosamente.</p>
+            <button type="button" class="btn-auth btn-auth-primary" onclick="handleSuccessClose()">Continuar</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

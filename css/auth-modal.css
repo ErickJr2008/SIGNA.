@@ -1,0 +1,721 @@
+/* ============================================================
+   SIGNA - Modal de Autenticación CSS
+   Estilos para el modal de login/registro en la página principal
+   ============================================================ */
+
+/* ============================================================
+   BOTÓN DE USUARIO EN LA NAVBAR
+   ============================================================ */
+
+.btn-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+}
+
+.btn-user:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-user:active {
+    transform: translateY(0);
+}
+
+.btn-user svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Respuestas en modo oscuro */
+body.dark-mode .btn-user {
+    background: linear-gradient(135deg, #7c8ff5 0%, #9966cc 100%);
+}
+
+/* Responsive - Ocultar el texto en móviles */
+@media (max-width: 640px) {
+    .btn-user span {
+        display: none;
+    }
+
+    .btn-user {
+        padding: 0.5rem;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+/* ============================================================
+   OVERLAY/BACKDROP DEL MODAL
+   ============================================================ */
+
+.auth-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.auth-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================================
+   MODAL DE AUTENTICACIÓN
+   ============================================================ */
+
+.auth-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.95);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    background: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: var(--shadow-xl);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.auth-modal.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Scroll suave en el modal */
+.auth-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.auth-modal::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+    border-radius: 10px;
+}
+
+.auth-modal::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.auth-modal::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ============================================================
+   CONTENIDO DEL MODAL
+   ============================================================ */
+
+.auth-modal-content {
+    position: relative;
+    padding: 40px 32px;
+}
+
+/* Botón Cerrar */
+.auth-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.auth-modal-close:hover {
+    background: var(--primary);
+    transform: rotate(90deg);
+}
+
+.auth-modal-close svg {
+    stroke: currentColor;
+    color: var(--text-primary);
+}
+
+.auth-modal-close:hover svg {
+    color: white;
+}
+
+/* ============================================================
+   CONTENEDOR DE FORMULARIOS
+   ============================================================ */
+
+.auth-form-container {
+    display: none;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.auth-form-container.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   ENCABEZADO DE FORMULARIO
+   ============================================================ */
+
+.auth-form-header {
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.auth-form-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.auth-form-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   FORMULARIOS
+   ============================================================ */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-group.checkbox {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.form-group.checkbox input {
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.form-group.checkbox label {
+    margin-bottom: 0;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   INPUTS Y CONTROLES
+   ============================================================ */
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 40px 12px 16px;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+body.dark-mode .input-wrapper input {
+    border-color: var(--gray-400);
+    background-color: var(--bg-secondary);
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.input-wrapper input::placeholder {
+    color: var(--text-secondary);
+}
+
+.input-wrapper input:invalid:not(:placeholder-shown) {
+    border-color: #f56565;
+}
+
+.input-icon {
+    position: absolute;
+    right: 12px;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    opacity: 1;
+}
+
+.toggle-password:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.error-message {
+    font-size: 12px;
+    color: #f56565;
+    margin-top: 2px;
+    display: none;
+    animation: slideIn 0.2s ease-out;
+}
+
+.error-message.show {
+    display: block;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.password-requirements {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+
+.btn-auth {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+}
+
+.btn-auth-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-auth-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-auth-primary:active {
+    transform: translateY(0);
+}
+
+.btn-auth-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+body.dark-mode .btn-auth-primary {
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: inherit;
+    font-weight: 600;
+    padding: 0;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.link-button:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.link-button:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ============================================================
+   DIVISOR Y ENLACES
+   ============================================================ */
+
+.auth-divider {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin: 16px 0;
+    position: relative;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--gray-200);
+    z-index: -1;
+}
+
+body.dark-mode .auth-divider::before {
+    background: var(--gray-400);
+}
+
+.auth-divider {
+    background: var(--bg-primary);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 12px;
+    display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.auth-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+}
+
+.auth-links p {
+    margin: 0;
+}
+
+/* ============================================================
+   MENSAJES
+   ============================================================ */
+
+.auth-message {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    display: none;
+    animation: slideIn 0.2s ease-out;
+}
+
+.auth-message.show {
+    display: block;
+}
+
+.auth-message.error {
+    background: rgba(245, 101, 101, 0.1);
+    color: #f56565;
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+.auth-message.success {
+    background: rgba(72, 187, 120, 0.1);
+    color: #48bb78;
+    border: 1px solid rgba(72, 187, 120, 0.3);
+}
+
+.auth-message.info {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+body.dark-mode .auth-message.error {
+    background: rgba(245, 101, 101, 0.15);
+}
+
+body.dark-mode .auth-message.success {
+    background: rgba(72, 187, 120, 0.15);
+}
+
+body.dark-mode .auth-message.info {
+    background: rgba(102, 126, 234, 0.15);
+}
+
+/* ============================================================
+   ANIMACIONES DE ENTRADA Y SALIDA
+   ============================================================ */
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes modalSlideOut {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -48%) scale(0.95);
+    }
+}
+
+@keyframes overlayFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes overlayFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .auth-modal {
+        width: 95%;
+        max-width: none;
+        max-height: 95vh;
+        border-radius: 12px;
+    }
+
+    .auth-modal-content {
+        padding: 32px 24px;
+    }
+
+    .auth-form-header h2 {
+        font-size: 20px;
+    }
+
+    .form-group label {
+        font-size: 12px;
+    }
+
+    .input-wrapper input {
+        padding: 11px 36px 11px 12px;
+        font-size: 16px; /* Previene zoom en iOS */
+    }
+
+    .btn-auth {
+        font-size: 13px;
+        padding: 11px 20px;
+    }
+
+    .auth-links {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-modal {
+        width: 100%;
+        max-height: 100vh;
+        border-radius: 12px 12px 0 0;
+        top: auto;
+        bottom: 0;
+        transform: translate(0, 100%);
+    }
+
+    .auth-modal.active {
+        transform: translate(0, 0);
+    }
+
+    .auth-modal-content {
+        padding: 24px 16px;
+    }
+
+    .auth-form-header {
+        margin-bottom: 20px;
+    }
+
+    .auth-form-header h2 {
+        font-size: 18px;
+    }
+
+    .auth-form-header p {
+        font-size: 13px;
+    }
+
+    .form-group label {
+        font-size: 11px;
+    }
+
+    .input-wrapper input {
+        padding: 10px 36px 10px 12px;
+        font-size: 16px;
+    }
+
+    .btn-auth {
+        font-size: 12px;
+        padding: 10px 16px;
+        min-height: 40px;
+    }
+
+    .auth-links {
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .password-requirements {
+        font-size: 10px;
+    }
+}
+
+/* ============================================================
+   ACCESIBILIDAD
+   ============================================================ */
+
+/* Reducir movimiento si prefiere el usuario */
+@media (prefers-reduced-motion: reduce) {
+    .auth-modal,
+    .auth-overlay,
+    .btn-user,
+    .toggle-password,
+    .link-button,
+    .error-message {
+        transition: none;
+    }
+
+    .auth-modal.active {
+        animation: none;
+    }
+}
+
+/* Alto Contraste */
+body.high-contrast .btn-user {
+    background: #000000;
+    border: 3px solid #ffffff;
+    color: #ffffff;
+}
+
+body.high-contrast .auth-modal {
+    border: 3px solid #000000;
+}
+
+body.high-contrast .input-wrapper input {
+    border: 3px solid #000000;
+}
+
+body.high-contrast .btn-auth-primary {
+    border: 3px solid #000000;
+}
+
+body.high-contrast .auth-overlay {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: none;
+}
+
+/* WCAG Focus Indicators */
+.btn-user:focus,
+.auth-modal-close:focus,
+.btn-auth:focus {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
